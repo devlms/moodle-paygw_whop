@@ -18,6 +18,12 @@ namespace paygw_whop\local;
 
 use paygw_whop\api\client;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_whop\local\checkout_manager::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_whop\local\webhook::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_whop\api\client::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_whop\gateway::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_whop\event\payment_received::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_whop\event\payment_failed::class)]
 /**
  * Whop checkouts from start to delivery, with Whop's answers mocked.
  *
