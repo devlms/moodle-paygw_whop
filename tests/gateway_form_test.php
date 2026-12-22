@@ -16,6 +16,8 @@
 
 namespace paygw_whop;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_whop\gateway::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_whop\form\secret_element::class)]
 /**
  * The account form keeps saved secrets on the server.
  *
@@ -26,8 +28,6 @@ namespace paygw_whop;
  * @covers     \paygw_whop\gateway
  * @covers     \paygw_whop\form\secret_element
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_whop\gateway::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\paygw_whop\form\secret_element::class)]
 final class gateway_form_test extends \advanced_testcase {
     public function test_saved_secrets_stay_on_the_server_and_are_kept_when_left_empty(): void {
         $this->resetAfterTest();
