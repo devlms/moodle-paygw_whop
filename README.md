@@ -17,6 +17,8 @@ A Moodle payment gateway for [Whop](https://whop.com). Learners pay course fees 
 | English, French and Arabic | Done |
 | Subscriptions | Planned |
 
+![What the payer sees: the price and one button to Whop.](docs/screenshots/checkout.png)
+
 ## Set up
 
 1. Install the plugin in `payment/gateway/whop` and finish the upgrade.

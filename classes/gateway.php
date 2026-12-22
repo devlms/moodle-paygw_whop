@@ -39,19 +39,32 @@ class gateway extends \core_payment\gateway {
      * @param \core_payment\form\account_gateway $form
      */
     public static function add_configuration_to_gateway_form(\core_payment\form\account_gateway $form): void {
+        \MoodleQuickForm::registerElementType(
+            'paygw_whop_secret',
+            __DIR__ . '/form/secret_element.php',
+            form\secret_element::class
+        );
+        $saved = $form->get_gateway_persistent()->get_configuration();
+        $secret = fn(string $name): array =>
+            !empty($saved[$name]) ? ['placeholder' => get_string('secretsaved', 'paygw_whop')] : [];
         $mform = $form->get_mform();
         $mform->addElement('select', 'environment', get_string('environment', 'paygw_whop'), [
             'sandbox' => get_string('environment:sandbox', 'paygw_whop'),
             'live' => get_string('environment:live', 'paygw_whop'),
         ]);
         $mform->addHelpButton('environment', 'environment', 'paygw_whop');
-        $mform->addElement('passwordunmask', 'apikey', get_string('apikey', 'paygw_whop'));
+        $mform->addElement('paygw_whop_secret', 'apikey', get_string('apikey', 'paygw_whop'), $secret('apikey'));
         $mform->setType('apikey', PARAM_RAW_TRIMMED);
         $mform->addHelpButton('apikey', 'apikey', 'paygw_whop');
         $mform->addElement('text', 'companyid', get_string('companyid', 'paygw_whop'), ['size' => 30]);
         $mform->setType('companyid', PARAM_ALPHANUMEXT);
         $mform->addHelpButton('companyid', 'companyid', 'paygw_whop');
-        $mform->addElement('passwordunmask', 'webhooksecret', get_string('webhooksecret', 'paygw_whop'));
+        $mform->addElement(
+            'paygw_whop_secret',
+            'webhooksecret',
+            get_string('webhooksecret', 'paygw_whop'),
+            $secret('webhooksecret')
+        );
         $mform->setType('webhooksecret', PARAM_RAW_TRIMMED);
         $mform->addHelpButton('webhooksecret', 'webhooksecret', 'paygw_whop');
         $mform->addElement(

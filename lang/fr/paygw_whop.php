@@ -66,6 +66,7 @@ $string['privacy:metadata:whop:description'] = 'Ce qui est payé.';
 $string['privacy:metadata:whop:metadata'] = 'Une référence vers ce paiement dans Moodle.';
 $string['productname'] = 'Paiements de cours Moodle';
 $string['redirectnote'] = 'Vous payez sur la page sécurisée de Whop, puis vous revenez ici.';
+$string['secretsaved'] = 'Enregistré. Laissez vide pour le conserver.';
 $string['waiting'] = 'Whop n\'a pas encore confirmé ce paiement. Cela prend généralement quelques secondes.';
 $string['webhooksecret'] = 'Secret du webhook';
 $string['webhooksecret_help'] = 'Dans le tableau de bord Whop, créez un webhook vers l\'adresse ci-dessous avec les événements de paiement, puis collez son secret de signature (ws_...).';
